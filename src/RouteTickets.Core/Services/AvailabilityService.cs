@@ -3,11 +3,13 @@ using RouteTickets.Core.Repositories;
 
 namespace RouteTickets.Core.Services;
 
-public sealed class AvailabilityService(ITripRepository repository)
+public sealed class AvailabilityService(ITripRepository repository, TimeProvider clock)
 {
     public IReadOnlyList<Seat> FindAvailable(Segment segment)
     {
+        var now = clock.GetUtcNow();
         var occupied = repository.ListBookings(segment.Trip.Id)
+            .Where(booking => booking.GetStatus(now) != BookingStatus.Expired)
             .Where(booking => booking.Segment.Overlaps(segment))
             .Select(booking => booking.Seat.Number)
             .ToHashSet();

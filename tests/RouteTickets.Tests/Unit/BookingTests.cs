@@ -1,0 +1,55 @@
+using Microsoft.Extensions.Time.Testing;
+using RouteTickets.Core.Models;
+using RouteTickets.Core.Repositories;
+using RouteTickets.Core.Services;
+
+namespace RouteTickets.Tests.Unit;
+
+public sealed class BookingTests
+{
+    private readonly InMemoryTripRepository repository = new();
+    private readonly FakeTimeProvider clock = new(Example.Start.AddHours(-1));
+    private readonly Segment segment;
+    private readonly BookingService service;
+
+    public BookingTests()
+    {
+        segment = new Segment(Example.Create(repository), 0, 2);
+        service = new BookingService(repository, clock);
+    }
+
+    [Fact]
+    public void DepartureClosesBooking()
+    {
+        clock.Advance(TimeSpan.FromHours(1));
+        Assert.Throws<ArgumentException>(() => service.Reserve(segment, 1));
+        Assert.Empty(repository.ListBookings("R1"));
+    }
+
+    [Fact]
+    public void MissingSeatIsRejected() =>
+        Assert.Throws<ArgumentException>(() => service.Reserve(segment, 4));
+
+    [Fact]
+    public void ComfortPriceIsRecorded() =>
+        Assert.Equal(150m, service.Reserve(segment, 3).Price);
+
+    [Fact]
+    public void ExpiryReleasesSeat()
+    {
+        var first = service.Reserve(segment, 1);
+        clock.Advance(TimeSpan.FromMinutes(15));
+        Assert.Equal(BookingStatus.Expired, first.GetStatus(clock.GetUtcNow()));
+        var second = service.Reserve(segment, 1);
+        Assert.NotEqual(first.Id, second.Id);
+    }
+
+    [Fact]
+    public void DifferentTripsHaveIndependentSeats()
+    {
+        var trip = new TripService(repository).Create("R2", Example.Stops(), 2, 1);
+        var first = service.Reserve(segment, 1);
+        var second = service.Reserve(new Segment(trip, 0, 2), 1);
+        Assert.NotEqual(first.Id, second.Id);
+    }
+}

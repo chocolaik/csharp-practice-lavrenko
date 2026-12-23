@@ -73,7 +73,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @chocolaik |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки**
 
@@ -241,7 +241,7 @@
 | **Ожидаемый результат** | Выданы номер, цена 100 ₽ и срок до 10:15. №1 недоступно на B-C |
 | **Тестовые данные** | №1, A-C |
 | **Автотест** | `TicketScenarios.ReserveSeat` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-09. Повторное бронирование
 
@@ -254,7 +254,7 @@
 | **Ожидаемый результат** | Отказ, вторая бронь не создана |
 | **Тестовые данные** | №1, B-D |
 | **Автотест** | `TicketScenarios.RejectConflict` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-10. Бронь перед отправлением
 
@@ -267,7 +267,7 @@
 | **Ожидаемый результат** | Бронь истекает в 12:30 при отправлении из B |
 | **Тестовые данные** | 23.12 в 12:25, №1 |
 | **Автотест** | `TicketScenarios.LimitByDeparture` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-11. Оплата за секунду до истечения брони
 
@@ -397,9 +397,9 @@
 | US-02 | Must | TS-05 | `TicketScenarios.RejectDirection` | ✅ |
 | US-03 | Must | TS-06 | `TicketScenarios.CompareClasses` | ✅ |
 | US-03 | Must | TS-07 | `TicketScenarios.ShortestSegment` | ✅ |
-| US-04 | Must | TS-08 | `TicketScenarios.ReserveSeat` | ⬜ |
-| US-04 | Must | TS-09 | `TicketScenarios.RejectConflict` | ⬜ |
-| US-04 | Must | TS-10 | `TicketScenarios.LimitByDeparture` | ⬜ |
+| US-04 | Must | TS-08 | `TicketScenarios.ReserveSeat` | ✅ |
+| US-04 | Must | TS-09 | `TicketScenarios.RejectConflict` | ✅ |
+| US-04 | Must | TS-10 | `TicketScenarios.LimitByDeparture` | ✅ |
 | US-05 | Must | TS-11 | `TicketScenarios.PayOnce` | ⬜ |
 | US-05 | Must | TS-12 | `TicketScenarios.RejectAtExpiry` | ⬜ |
 | US-05 | Must | TS-13 | `TicketScenarios.ReleaseExpired` | ⬜ |
