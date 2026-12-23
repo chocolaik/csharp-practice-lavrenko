@@ -1,5 +1,3 @@
 namespace RouteTickets.Core.Models;
 
-public sealed class Booking
-{
-}
+public sealed record Booking(Segment Segment, Seat Seat);

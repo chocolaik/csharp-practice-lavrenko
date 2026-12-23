@@ -9,13 +9,14 @@ try
 {
     while (true)
     {
-        Console.WriteLine("1. Диспетчер: создать рейс\n0. Выход");
+        Console.WriteLine("1. Диспетчер: создать рейс\n2. Покупатель: найти места\n0. Выход");
         try
         {
             switch (Read("Выбор"))
             {
                 case "0": return;
                 case "1": CreateTrip(); break;
+                case "2": FindSeats(); break;
                 default: Console.WriteLine("Выберите пункт меню."); break;
             }
         }
@@ -69,4 +70,38 @@ void CreateTrip()
     int comfort = Number("Мест комфорт", 0, 10000);
     var trip = trips.Create(id, stops, standard, comfort);
     Console.WriteLine($"Создан рейс {trip.Id}, {distance} км, мест: {trip.Seats.Count}");
+}
+
+void FindSeats()
+{
+    var routes = repository.ListTrips();
+    if (routes.Count == 0)
+    {
+        Console.WriteLine("Нет рейсов.");
+        return;
+    }
+    for (int i = 0; i < routes.Count; i++)
+    {
+        var route = routes[i];
+        Console.WriteLine($"{i + 1}. {route.Id}: {string.Join(" - ", route.Stops.Select(s => s.Name))}");
+    }
+
+    var trip = routes[Number("Номер рейса в списке", 1, routes.Count) - 1];
+    for (int i = 0; i < trip.Stops.Count; i++)
+        Console.WriteLine($"{i + 1}. {trip.Stops[i].Name} {trip.Stops[i].Departure:dd.MM.yyyy HH:mm}");
+
+    int from = Number("Откуда", 1, trip.Stops.Count) - 1;
+    int to = Number("Куда", 1, trip.Stops.Count) - 1;
+    var segment = new Segment(trip, from, to);
+    var seats = new AvailabilityService(repository).FindAvailable(segment);
+    if (seats.Count == 0)
+    {
+        Console.WriteLine("Нет свободных мест.");
+        return;
+    }
+    foreach (var seat in seats)
+    {
+        string category = seat.Class == SeatClass.Standard ? "Стандарт" : "Комфорт";
+        Console.WriteLine($"Место {seat.Number}, {category}");
+    }
 }

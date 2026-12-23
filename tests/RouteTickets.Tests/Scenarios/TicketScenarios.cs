@@ -29,4 +29,35 @@ public sealed class TicketScenarios
         Assert.Contains("B-C", error.Message);
         Assert.Empty(repository.ListTrips());
     }
+
+    private Trip OccupyFirstSeat()
+    {
+        var trip = Example.Create(repository);
+        repository.AddBooking(trip.Id, new Booking(new Segment(trip, 0, 2), trip.Seats[0]));
+        return trip;
+    }
+
+    [Fact, Trait("TestStory", "TS-03")]
+    public void HideOverlap()
+    {
+        var segment = new Segment(OccupyFirstSeat(), 1, 3);
+        var seats = new AvailabilityService(repository).FindAvailable(segment);
+        Assert.Equal([2, 3], seats.Select(s => s.Number));
+    }
+
+    [Fact, Trait("TestStory", "TS-04")]
+    public void AllowAdjacent()
+    {
+        var segment = new Segment(OccupyFirstSeat(), 2, 3);
+        var seats = new AvailabilityService(repository).FindAvailable(segment);
+        Assert.Equal([1, 2, 3], seats.Select(s => s.Number));
+    }
+
+    [Fact, Trait("TestStory", "TS-05")]
+    public void RejectDirection()
+    {
+        var trip = Example.Create(repository);
+        Assert.Throws<InvalidSegmentException>(() => new Segment(trip, 2, 1));
+        Assert.Empty(repository.ListBookings(trip.Id));
+    }
 }
