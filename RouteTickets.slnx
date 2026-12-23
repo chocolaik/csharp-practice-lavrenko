@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RouteTickets.App/RouteTickets.App.csproj" />
+    <Project Path="src/RouteTickets.Core/RouteTickets.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RouteTickets.Tests/RouteTickets.Tests.csproj" />
+  </Folder>
+</Solution>
