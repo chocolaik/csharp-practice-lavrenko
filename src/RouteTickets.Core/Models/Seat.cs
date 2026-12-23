@@ -1,5 +1,5 @@
 namespace RouteTickets.Core.Models;
 
-public sealed class Seat
-{
-}
+public enum SeatClass { Standard, Comfort }
+
+public sealed record Seat(int Number, SeatClass Class);

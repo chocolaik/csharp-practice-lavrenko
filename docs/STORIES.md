@@ -21,7 +21,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @chocolaik |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки**
 
@@ -150,7 +150,7 @@
 | **Ожидаемый результат** | В списке один рейс, 90 км, два стандартных места и одно комфортное |
 | **Тестовые данные** | R1, 3 места |
 | **Автотест** | `TicketScenarios.CreateTrip` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-02. Нулевая длина перегона
 
@@ -163,7 +163,7 @@
 | **Ожидаемый результат** | Консоль указывает неверный перегон, рейс не сохранён |
 | **Тестовые данные** | B-C, 0 км |
 | **Автотест** | `TicketScenarios.RejectZeroDistance` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-03. Пересечение участков
 
@@ -390,8 +390,8 @@
 
 | История | Приоритет | Test Stories | Автотесты | Статус |
 |---|---|---|---|---|
-| US-01 | Must | TS-01 | `TicketScenarios.CreateTrip` | ⬜ |
-| US-01 | Must | TS-02 | `TicketScenarios.RejectZeroDistance` | ⬜ |
+| US-01 | Must | TS-01 | `TicketScenarios.CreateTrip` | ✅ |
+| US-01 | Must | TS-02 | `TicketScenarios.RejectZeroDistance` | ✅ |
 | US-02 | Must | TS-03 | `TicketScenarios.HideOverlap` | ⬜ |
 | US-02 | Must | TS-04 | `TicketScenarios.AllowAdjacent` | ⬜ |
 | US-02 | Must | TS-05 | `TicketScenarios.RejectDirection` | ⬜ |
