@@ -102,6 +102,7 @@ void FindSeats()
     foreach (var seat in seats)
     {
         string category = seat.Class == SeatClass.Standard ? "Стандарт" : "Комфорт";
-        Console.WriteLine($"Место {seat.Number}, {category}");
+        decimal price = FareCalculator.Calculate(segment, seat.Class);
+        Console.WriteLine($"Место {seat.Number}, {category}, {price} руб.");
     }
 }

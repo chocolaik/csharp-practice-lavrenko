@@ -56,7 +56,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @chocolaik |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки**
 
@@ -215,7 +215,7 @@
 | **Ожидаемый результат** | За 50 км показаны 100 ₽ и 150 ₽ |
 | **Тестовые данные** | 50 км, места №1 и №3 |
 | **Автотест** | `TicketScenarios.CompareClasses` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-07. Минимальный участок
 
@@ -228,7 +228,7 @@
 | **Ожидаемый результат** | Цена за 20 км равна 40 ₽ |
 | **Тестовые данные** | A-B, 20 км |
 | **Автотест** | `TicketScenarios.ShortestSegment` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-08. Выдача брони
 
@@ -395,8 +395,8 @@
 | US-02 | Must | TS-03 | `TicketScenarios.HideOverlap` | ✅ |
 | US-02 | Must | TS-04 | `TicketScenarios.AllowAdjacent` | ✅ |
 | US-02 | Must | TS-05 | `TicketScenarios.RejectDirection` | ✅ |
-| US-03 | Must | TS-06 | `TicketScenarios.CompareClasses` | ⬜ |
-| US-03 | Must | TS-07 | `TicketScenarios.ShortestSegment` | ⬜ |
+| US-03 | Must | TS-06 | `TicketScenarios.CompareClasses` | ✅ |
+| US-03 | Must | TS-07 | `TicketScenarios.ShortestSegment` | ✅ |
 | US-04 | Must | TS-08 | `TicketScenarios.ReserveSeat` | ⬜ |
 | US-04 | Must | TS-09 | `TicketScenarios.RejectConflict` | ⬜ |
 | US-04 | Must | TS-10 | `TicketScenarios.LimitByDeparture` | ⬜ |
