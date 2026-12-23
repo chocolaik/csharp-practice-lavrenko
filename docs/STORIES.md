@@ -38,7 +38,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @chocolaik |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки**
 
@@ -176,7 +176,7 @@
 | **Ожидаемый результат** | В списке только №2 и №3 |
 | **Тестовые данные** | B-D |
 | **Автотест** | `TicketScenarios.HideOverlap` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-04. Общая станция пересадки
 
@@ -189,7 +189,7 @@
 | **Ожидаемый результат** | Доступны все три места |
 | **Тестовые данные** | C-D |
 | **Автотест** | `TicketScenarios.AllowAdjacent` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-05. Обратное направление
 
@@ -202,7 +202,7 @@
 | **Ожидаемый результат** | Ошибка направления, можно повторить ввод |
 | **Тестовые данные** | C-A |
 | **Автотест** | `TicketScenarios.RejectDirection` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-06. Сравнение классов
 
@@ -392,9 +392,9 @@
 |---|---|---|---|---|
 | US-01 | Must | TS-01 | `TicketScenarios.CreateTrip` | ✅ |
 | US-01 | Must | TS-02 | `TicketScenarios.RejectZeroDistance` | ✅ |
-| US-02 | Must | TS-03 | `TicketScenarios.HideOverlap` | ⬜ |
-| US-02 | Must | TS-04 | `TicketScenarios.AllowAdjacent` | ⬜ |
-| US-02 | Must | TS-05 | `TicketScenarios.RejectDirection` | ⬜ |
+| US-02 | Must | TS-03 | `TicketScenarios.HideOverlap` | ✅ |
+| US-02 | Must | TS-04 | `TicketScenarios.AllowAdjacent` | ✅ |
+| US-02 | Must | TS-05 | `TicketScenarios.RejectDirection` | ✅ |
 | US-03 | Must | TS-06 | `TicketScenarios.CompareClasses` | ⬜ |
 | US-03 | Must | TS-07 | `TicketScenarios.ShortestSegment` | ⬜ |
 | US-04 | Must | TS-08 | `TicketScenarios.ReserveSeat` | ⬜ |
