@@ -1,5 +1,3 @@
 namespace RouteTickets.Core.Models;
 
-public sealed class Stop
-{
-}
+public sealed record Stop(string Name, int DistanceFromStartKm, DateTimeOffset Departure);
