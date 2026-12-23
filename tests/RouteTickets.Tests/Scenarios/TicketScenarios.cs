@@ -60,4 +60,20 @@ public sealed class TicketScenarios
         Assert.Throws<InvalidSegmentException>(() => new Segment(trip, 2, 1));
         Assert.Empty(repository.ListBookings(trip.Id));
     }
+
+    [Fact, Trait("TestStory", "TS-06")]
+    public void CompareClasses()
+    {
+        var trip = Example.Create(repository);
+        var segment = new Segment(trip, 0, 2);
+        Assert.Equal(100m, FareCalculator.Calculate(segment, trip.Seats[0].Class));
+        Assert.Equal(150m, FareCalculator.Calculate(segment, trip.Seats[2].Class));
+    }
+
+    [Fact, Trait("TestStory", "TS-07")]
+    public void ShortestSegment()
+    {
+        var segment = new Segment(Example.Create(repository), 0, 1);
+        Assert.Equal(40m, FareCalculator.Calculate(segment, SeatClass.Standard));
+    }
 }
