@@ -9,7 +9,7 @@ try
 {
     while (true)
     {
-        Console.WriteLine("1. Диспетчер: создать рейс\n2. Покупатель: найти места\n0. Выход");
+        Console.WriteLine("1. Диспетчер: создать рейс\n2. Покупатель: найти и забронировать место\n0. Выход");
         try
         {
             switch (Read("Выбор"))
@@ -93,7 +93,7 @@ void FindSeats()
     int from = Number("Откуда", 1, trip.Stops.Count) - 1;
     int to = Number("Куда", 1, trip.Stops.Count) - 1;
     var segment = new Segment(trip, from, to);
-    var seats = new AvailabilityService(repository).FindAvailable(segment);
+    var seats = new AvailabilityService(repository, TimeProvider.System).FindAvailable(segment);
     if (seats.Count == 0)
     {
         Console.WriteLine("Нет свободных мест.");
@@ -105,4 +105,12 @@ void FindSeats()
         decimal price = FareCalculator.Calculate(segment, seat.Class);
         Console.WriteLine($"Место {seat.Number}, {category}, {price} руб.");
     }
+
+    int number = Number("Номер места для брони (0 - назад)", 0, trip.Seats.Count);
+    if (number == 0)
+        return;
+
+    var booking = new BookingService(repository, TimeProvider.System).Reserve(segment, number);
+    Console.WriteLine($"Бронь №{booking.Id}, место {number}, {booking.Price} руб.");
+    Console.WriteLine($"Оплатить до {booking.ExpiresAt:dd.MM.yyyy HH:mm:ss} по Москве.");
 }

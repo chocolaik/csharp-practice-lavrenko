@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Time.Testing;
 using RouteTickets.Core.Models;
 using RouteTickets.Core.Repositories;
 using RouteTickets.Core.Services;
@@ -30,10 +31,12 @@ public sealed class TicketScenarios
         Assert.Empty(repository.ListTrips());
     }
 
+    private readonly FakeTimeProvider clock = new(Example.Start.AddDays(-1).AddHours(-2));
+
     private Trip OccupyFirstSeat()
     {
         var trip = Example.Create(repository);
-        repository.AddBooking(trip.Id, new Booking(new Segment(trip, 0, 2), trip.Seats[0]));
+        repository.AddBooking(trip.Id, Booking.Paid(1, new Segment(trip, 0, 2), trip.Seats[0], 100m));
         return trip;
     }
 
@@ -41,7 +44,7 @@ public sealed class TicketScenarios
     public void HideOverlap()
     {
         var segment = new Segment(OccupyFirstSeat(), 1, 3);
-        var seats = new AvailabilityService(repository).FindAvailable(segment);
+        var seats = new AvailabilityService(repository, clock).FindAvailable(segment);
         Assert.Equal([2, 3], seats.Select(s => s.Number));
     }
 
@@ -49,7 +52,7 @@ public sealed class TicketScenarios
     public void AllowAdjacent()
     {
         var segment = new Segment(OccupyFirstSeat(), 2, 3);
-        var seats = new AvailabilityService(repository).FindAvailable(segment);
+        var seats = new AvailabilityService(repository, clock).FindAvailable(segment);
         Assert.Equal([1, 2, 3], seats.Select(s => s.Number));
     }
 
@@ -57,7 +60,7 @@ public sealed class TicketScenarios
     public void RejectDirection()
     {
         var trip = Example.Create(repository);
-        Assert.Throws<InvalidSegmentException>(() => new Segment(trip, 2, 1));
+        Assert.Throws<InvalidSegmentException>(() => new Segment(trip, 2, 0));
         Assert.Empty(repository.ListBookings(trip.Id));
     }
 
@@ -75,5 +78,39 @@ public sealed class TicketScenarios
     {
         var segment = new Segment(Example.Create(repository), 0, 1);
         Assert.Equal(40m, FareCalculator.Calculate(segment, SeatClass.Standard));
+    }
+
+    [Fact, Trait("TestStory", "TS-08")]
+    public void ReserveSeat()
+    {
+        var trip = Example.Create(repository);
+        var booking = new BookingService(repository, clock).Reserve(new Segment(trip, 0, 2), 1);
+        Assert.True(booking.Id > 0);
+        Assert.Equal(100m, booking.Price);
+        Assert.Equal(Example.Start.AddDays(-1).AddHours(-2).AddMinutes(15), booking.ExpiresAt);
+        Assert.Equal(BookingStatus.Reserved, booking.GetStatus(clock.GetUtcNow()));
+        var seats = new AvailabilityService(repository, clock).FindAvailable(new Segment(trip, 1, 2));
+        Assert.DoesNotContain(seats, seat => seat.Number == 1);
+    }
+
+    [Fact, Trait("TestStory", "TS-09")]
+    public void RejectConflict()
+    {
+        var trip = Example.Create(repository);
+        var service = new BookingService(repository, clock);
+        var requested = new Segment(trip, 1, 3);
+        Assert.Contains(trip.Seats[0], new AvailabilityService(repository, clock).FindAvailable(requested));
+        service.Reserve(new Segment(trip, 0, 2), 1);
+        Assert.Throws<SeatUnavailableException>(() => service.Reserve(requested, 1));
+        Assert.Single(repository.ListBookings(trip.Id));
+    }
+
+    [Fact, Trait("TestStory", "TS-10")]
+    public void LimitByDeparture()
+    {
+        clock.SetUtcNow(Example.Start.AddMinutes(25));
+        var segment = new Segment(Example.Create(repository), 1, 3);
+        var booking = new BookingService(repository, clock).Reserve(segment, 1);
+        Assert.Equal(Example.Start.AddMinutes(30), booking.ExpiresAt);
     }
 }
