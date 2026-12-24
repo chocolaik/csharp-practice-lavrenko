@@ -128,7 +128,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @chocolaik |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки**
 
@@ -371,7 +371,7 @@
 | **Ожидаемый результат** | Два билета, 180 ₽, на каждом перегоне занято 1 из 3 |
 | **Тестовые данные** | 100 ₽ и 80 ₽ |
 | **Автотест** | `TicketScenarios.CountSegments` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-19. Отчёт после возврата
 
@@ -384,7 +384,7 @@
 | **Ожидаемый результат** | Выручка 90 ₽, загрузка 0/3, 0/3, 1/3 |
 | **Тестовые данные** | 22.12 в 12:00, сбор 10 ₽ |
 | **Автотест** | `TicketScenarios.KeepFee` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ## 4. Матрица трассировки
 
@@ -407,5 +407,5 @@
 | US-06 | Must | TS-15 | `TicketScenarios.RefundUnder24Hours` | ✅ |
 | US-06 | Must | TS-16 | `TicketScenarios.RefundFromMiddle` | ✅ |
 | US-06 | Must | TS-17 | `TicketScenarios.RejectAtDeparture` | ✅ |
-| US-07 | Must | TS-18 | `TicketScenarios.CountSegments` | ⬜ |
-| US-07 | Must | TS-19 | `TicketScenarios.KeepFee` | ⬜ |
+| US-07 | Must | TS-18 | `TicketScenarios.CountSegments` | ✅ |
+| US-07 | Must | TS-19 | `TicketScenarios.KeepFee` | ✅ |

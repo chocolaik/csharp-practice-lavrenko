@@ -204,4 +204,32 @@ public sealed class TicketScenarios
         Assert.Throws<ArgumentException>(() => service.Refund(quote));
         Assert.Equal(BookingStatus.Paid, ticket.GetStatus(clock.GetUtcNow()));
     }
+
+    [Fact, Trait("TestStory", "TS-18")]
+    public void CountSegments()
+    {
+        var trip = Example.Create(repository);
+        Buy(new Segment(trip, 0, 2));
+        Buy(new Segment(trip, 2, 3));
+        var report = new ReportService(repository, clock).Create(trip.Id);
+        Assert.Equal(2, report.TicketCount);
+        Assert.Equal(180m, report.Revenue);
+        Assert.Equal([1, 1, 1], report.Legs.Select(leg => leg.Sold));
+        Assert.All(report.Legs, leg => Assert.Equal(3, leg.Capacity));
+    }
+
+    [Fact, Trait("TestStory", "TS-19")]
+    public void KeepFee()
+    {
+        var trip = Example.Create(repository);
+        var first = Buy(new Segment(trip, 0, 2));
+        Buy(new Segment(trip, 2, 3));
+        clock.SetUtcNow(Example.Start.AddDays(-1));
+        var service = new BookingService(repository, clock);
+        service.Refund(service.PreviewRefund(first.Id));
+        var report = new ReportService(repository, clock).Create(trip.Id);
+        Assert.Equal(1, report.TicketCount);
+        Assert.Equal(90m, report.Revenue);
+        Assert.Equal([0, 0, 1], report.Legs.Select(leg => leg.Sold));
+    }
 }

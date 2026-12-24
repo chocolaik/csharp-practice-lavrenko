@@ -9,7 +9,7 @@ try
 {
     while (true)
     {
-        Console.WriteLine("1. Диспетчер: создать рейс\n2. Покупатель: найти и забронировать место\n3. Покупатель: оплатить бронь\n4. Покупатель: вернуть билет\n0. Выход");
+        Console.WriteLine("1. Диспетчер: создать рейс\n2. Покупатель: найти и забронировать место\n3. Покупатель: оплатить бронь\n4. Покупатель: вернуть билет\n5. Диспетчер: статистика рейса\n0. Выход");
         try
         {
             switch (Read("Выбор"))
@@ -19,6 +19,7 @@ try
                 case "2": FindSeats(); break;
                 case "3": PayTicket(); break;
                 case "4": RefundTicket(); break;
+                case "5": ShowReport(); break;
                 default: Console.WriteLine("Выберите пункт меню."); break;
             }
         }
@@ -150,4 +151,21 @@ void RefundTicket()
 
     service.Refund(quote);
     Console.WriteLine($"Билет №{id} возвращён. Место освобождено.");
+}
+
+void ShowReport()
+{
+    var routes = repository.ListTrips();
+    if (routes.Count == 0)
+    {
+        Console.WriteLine("Нет рейсов.");
+        return;
+    }
+
+    Console.WriteLine($"Рейсы: {string.Join(", ", routes.Select(trip => trip.Id))}");
+    string id = Read("Код рейса");
+    var report = new ReportService(repository, TimeProvider.System).Create(id);
+    Console.WriteLine($"Рейс {id}. Действующих билетов: {report.TicketCount}. Выручка: {report.Revenue:F2} руб.");
+    foreach (var leg in report.Legs)
+        Console.WriteLine($"{leg.From} - {leg.To}: {leg.Sold}/{leg.Capacity}");
 }
