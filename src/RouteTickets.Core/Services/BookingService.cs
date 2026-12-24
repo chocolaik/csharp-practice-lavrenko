@@ -31,13 +31,28 @@ public sealed class BookingService(ITripRepository repository, TimeProvider cloc
         return booking;
     }
 
-    public Booking GetForPayment(int id)
-    {
-        var booking = repository.ListTrips()
+    private Booking Find(int id) =>
+        repository.ListTrips()
             .SelectMany(trip => repository.ListBookings(trip.Id))
             .FirstOrDefault(item => item.Id == id)
             ?? throw new ArgumentException("Бронь не найдена.");
 
+    public RefundQuote PreviewRefund(int id) =>
+        FareCalculator.CalculateRefund(Find(id), clock.GetUtcNow());
+
+    public void Refund(RefundQuote confirmed)
+    {
+        var ticket = Find(confirmed.TicketId);
+        var now = clock.GetUtcNow();
+        if (confirmed != FareCalculator.CalculateRefund(ticket, now))
+            throw new ArgumentException("Сумма изменилась. Проверьте условия возврата ещё раз.");
+
+        ticket.Refund(now, confirmed.Amount);
+    }
+
+    public Booking GetForPayment(int id)
+    {
+        var booking = Find(id);
         booking.EnsurePayable(clock.GetUtcNow());
         return booking;
     }

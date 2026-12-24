@@ -9,7 +9,7 @@ try
 {
     while (true)
     {
-        Console.WriteLine("1. Диспетчер: создать рейс\n2. Покупатель: найти и забронировать место\n3. Покупатель: оплатить бронь\n0. Выход");
+        Console.WriteLine("1. Диспетчер: создать рейс\n2. Покупатель: найти и забронировать место\n3. Покупатель: оплатить бронь\n4. Покупатель: вернуть билет\n0. Выход");
         try
         {
             switch (Read("Выбор"))
@@ -18,6 +18,7 @@ try
                 case "1": CreateTrip(); break;
                 case "2": FindSeats(); break;
                 case "3": PayTicket(); break;
+                case "4": RefundTicket(); break;
                 default: Console.WriteLine("Выберите пункт меню."); break;
             }
         }
@@ -136,4 +137,17 @@ void PayTicket()
     Console.WriteLine($"Билет №{id}. Статус: оплачен.");
     Console.WriteLine(route);
     Console.WriteLine(seat);
+}
+
+void RefundTicket()
+{
+    int id = Number("Номер билета", 1, int.MaxValue);
+    var service = new BookingService(repository, TimeProvider.System);
+    var quote = service.PreviewRefund(id);
+    Console.WriteLine($"Сбор {quote.Fee:F2} руб., к возврату {quote.Amount:F2} руб.");
+    if (Number("1 - подтвердить возврат, 0 - назад", 0, 1) == 0)
+        return;
+
+    service.Refund(quote);
+    Console.WriteLine($"Билет №{id} возвращён. Место освобождено.");
 }

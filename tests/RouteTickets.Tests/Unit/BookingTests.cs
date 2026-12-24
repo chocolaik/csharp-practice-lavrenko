@@ -84,4 +84,34 @@ public sealed class BookingTests
         Assert.Equal(3, ticket.Seat.Number);
         Assert.Equal(BookingStatus.Reserved, first.GetStatus(clock.GetUtcNow()));
     }
+
+    [Fact]
+    public void UnpaidBookingCannotBeRefunded()
+    {
+        var booking = service.Reserve(segment, 1);
+        Assert.Throws<ArgumentException>(() => service.PreviewRefund(booking.Id));
+    }
+
+    [Fact]
+    public void RefundCannotBeRepeated()
+    {
+        var ticket = service.Pay(service.Reserve(segment, 1).Id);
+        var quote = service.PreviewRefund(ticket.Id);
+        service.Refund(quote);
+        Assert.Throws<ArgumentException>(() => service.Refund(quote));
+        Assert.Throws<ArgumentException>(() => service.Pay(ticket.Id));
+        Assert.Equal(BookingStatus.Refunded, ticket.GetStatus(clock.GetUtcNow()));
+    }
+
+    [Fact]
+    public void FeeChangeRequiresNewConfirmation()
+    {
+        var time = new FakeTimeProvider(Example.Start.AddDays(-1));
+        var sales = new BookingService(repository, time);
+        var ticket = sales.Pay(sales.Reserve(segment, 1).Id);
+        var quote = sales.PreviewRefund(ticket.Id);
+        time.Advance(TimeSpan.FromSeconds(1));
+        Assert.Throws<ArgumentException>(() => sales.Refund(quote));
+        Assert.Equal(0m, ticket.RefundAmount);
+    }
 }

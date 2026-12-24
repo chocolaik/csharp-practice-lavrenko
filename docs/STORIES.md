@@ -109,7 +109,7 @@
 | **Приоритет** | Must |
 | **Оценка** | M |
 | **Ответственный** | @chocolaik |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки**
 
@@ -319,7 +319,7 @@
 | **Ожидаемый результат** | Сбор 10 ₽, возврат 90 ₽, место свободно |
 | **Тестовые данные** | 22.12 в 12:00 |
 | **Автотест** | `TicketScenarios.RefundAt24Hours` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-15. До отправления меньше суток
 
@@ -332,7 +332,7 @@
 | **Ожидаемый результат** | Сбор 25 ₽, возврат 75 ₽ |
 | **Тестовые данные** | 22.12 в 12:00:01 |
 | **Автотест** | `TicketScenarios.RefundUnder24Hours` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-16. Возврат до посадки в B
 
@@ -345,7 +345,7 @@
 | **Ожидаемый результат** | Сбор 35 ₽, возврат 105 ₽ |
 | **Тестовые данные** | 23.12 в 12:05 |
 | **Автотест** | `TicketScenarios.RefundFromMiddle` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-17. Возврат в момент отправления
 
@@ -358,7 +358,7 @@
 | **Ожидаемый результат** | Отказ, билет остаётся оплаченным |
 | **Тестовые данные** | 23.12 в 12:30 |
 | **Автотест** | `TicketScenarios.RejectAtDeparture` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-18. Продажи на смежных участках
 
@@ -403,9 +403,9 @@
 | US-05 | Must | TS-11 | `TicketScenarios.PayOnce` | ✅ |
 | US-05 | Must | TS-12 | `TicketScenarios.RejectAtExpiry` | ✅ |
 | US-05 | Must | TS-13 | `TicketScenarios.ReleaseExpired` | ✅ |
-| US-06 | Must | TS-14 | `TicketScenarios.RefundAt24Hours` | ⬜ |
-| US-06 | Must | TS-15 | `TicketScenarios.RefundUnder24Hours` | ⬜ |
-| US-06 | Must | TS-16 | `TicketScenarios.RefundFromMiddle` | ⬜ |
-| US-06 | Must | TS-17 | `TicketScenarios.RejectAtDeparture` | ⬜ |
+| US-06 | Must | TS-14 | `TicketScenarios.RefundAt24Hours` | ✅ |
+| US-06 | Must | TS-15 | `TicketScenarios.RefundUnder24Hours` | ✅ |
+| US-06 | Must | TS-16 | `TicketScenarios.RefundFromMiddle` | ✅ |
+| US-06 | Must | TS-17 | `TicketScenarios.RejectAtDeparture` | ✅ |
 | US-07 | Must | TS-18 | `TicketScenarios.CountSegments` | ⬜ |
 | US-07 | Must | TS-19 | `TicketScenarios.KeepFee` | ⬜ |

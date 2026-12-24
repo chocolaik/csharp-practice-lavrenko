@@ -9,7 +9,7 @@ public sealed class AvailabilityService(ITripRepository repository, TimeProvider
     {
         var now = clock.GetUtcNow();
         var occupied = repository.ListBookings(segment.Trip.Id)
-            .Where(booking => booking.GetStatus(now) != BookingStatus.Expired)
+            .Where(booking => booking.GetStatus(now) is BookingStatus.Reserved or BookingStatus.Paid)
             .Where(booking => booking.Segment.Overlaps(segment))
             .Select(booking => booking.Seat.Number)
             .ToHashSet();
