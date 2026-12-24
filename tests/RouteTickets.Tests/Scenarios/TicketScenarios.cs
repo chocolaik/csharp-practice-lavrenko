@@ -149,4 +149,59 @@ public sealed class TicketScenarios
         clock.Advance(TimeSpan.FromMinutes(16));
         Assert.Contains(booking.Seat, new AvailabilityService(repository, clock).FindAvailable(segment));
     }
+
+    private Booking Buy(Segment segment)
+    {
+        var service = new BookingService(repository, clock);
+        var booking = service.Reserve(segment, 1);
+        return service.Pay(booking.Id);
+    }
+
+    [Fact, Trait("TestStory", "TS-14")]
+    public void RefundAt24Hours()
+    {
+        var ticket = Buy(new Segment(Example.Create(repository), 0, 2));
+        clock.SetUtcNow(Example.Start.AddDays(-1));
+        var service = new BookingService(repository, clock);
+        var quote = service.PreviewRefund(ticket.Id);
+        Assert.Equal(10m, quote.Fee);
+        service.Refund(quote);
+        Assert.Equal(90m, ticket.RefundAmount);
+        Assert.Contains(ticket.Seat, new AvailabilityService(repository, clock).FindAvailable(ticket.Segment));
+    }
+
+    [Fact, Trait("TestStory", "TS-15")]
+    public void RefundUnder24Hours()
+    {
+        var ticket = Buy(new Segment(Example.Create(repository), 0, 2));
+        clock.SetUtcNow(Example.Start.AddDays(-1).AddSeconds(1));
+        var service = new BookingService(repository, clock);
+        var quote = service.PreviewRefund(ticket.Id);
+        Assert.Equal(25m, quote.Fee);
+        service.Refund(quote);
+        Assert.Equal(75m, ticket.RefundAmount);
+    }
+
+    [Fact, Trait("TestStory", "TS-16")]
+    public void RefundFromMiddle()
+    {
+        var ticket = Buy(new Segment(Example.Create(repository), 1, 3));
+        clock.SetUtcNow(Example.Start.AddMinutes(5));
+        var service = new BookingService(repository, clock);
+        var quote = service.PreviewRefund(ticket.Id);
+        Assert.Equal(35m, quote.Fee);
+        service.Refund(quote);
+        Assert.Equal(105m, ticket.RefundAmount);
+    }
+
+    [Fact, Trait("TestStory", "TS-17")]
+    public void RejectAtDeparture()
+    {
+        var ticket = Buy(new Segment(Example.Create(repository), 1, 3));
+        var service = new BookingService(repository, clock);
+        var quote = service.PreviewRefund(ticket.Id);
+        clock.SetUtcNow(Example.Start.AddMinutes(30));
+        Assert.Throws<ArgumentException>(() => service.Refund(quote));
+        Assert.Equal(BookingStatus.Paid, ticket.GetStatus(clock.GetUtcNow()));
+    }
 }
