@@ -30,4 +30,22 @@ public sealed class BookingService(ITripRepository repository, TimeProvider cloc
         repository.AddBooking(trip.Id, booking);
         return booking;
     }
+
+    public Booking GetForPayment(int id)
+    {
+        var booking = repository.ListTrips()
+            .SelectMany(trip => repository.ListBookings(trip.Id))
+            .FirstOrDefault(item => item.Id == id)
+            ?? throw new ArgumentException("Бронь не найдена.");
+
+        booking.EnsurePayable(clock.GetUtcNow());
+        return booking;
+    }
+
+    public Booking Pay(int id)
+    {
+        var booking = GetForPayment(id);
+        booking.Pay(clock.GetUtcNow());
+        return booking;
+    }
 }

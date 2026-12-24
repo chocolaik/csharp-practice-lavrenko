@@ -36,7 +36,9 @@ public sealed class TicketScenarios
     private Trip OccupyFirstSeat()
     {
         var trip = Example.Create(repository);
-        repository.AddBooking(trip.Id, Booking.Paid(1, new Segment(trip, 0, 2), trip.Seats[0], 100m));
+        var service = new BookingService(repository, clock);
+        var booking = service.Reserve(new Segment(trip, 0, 2), 1);
+        service.Pay(booking.Id);
         return trip;
     }
 
@@ -112,5 +114,39 @@ public sealed class TicketScenarios
         var segment = new Segment(Example.Create(repository), 1, 3);
         var booking = new BookingService(repository, clock).Reserve(segment, 1);
         Assert.Equal(Example.Start.AddMinutes(30), booking.ExpiresAt);
+    }
+
+    [Fact, Trait("TestStory", "TS-11")]
+    public void PayOnce()
+    {
+        var service = new BookingService(repository, clock);
+        var segment = new Segment(Example.Create(repository), 0, 2);
+        var booking = service.Reserve(segment, 1);
+        clock.Advance(TimeSpan.FromSeconds(899));
+        var ticket = service.Pay(booking.Id);
+        Assert.Equal(BookingStatus.Paid, ticket.GetStatus(clock.GetUtcNow()));
+        Assert.Throws<ArgumentException>(() => service.Pay(booking.Id));
+        Assert.Same(ticket, Assert.Single(repository.ListBookings("R1")));
+    }
+
+    [Fact, Trait("TestStory", "TS-12")]
+    public void RejectAtExpiry()
+    {
+        var service = new BookingService(repository, clock);
+        var segment = new Segment(Example.Create(repository), 0, 2);
+        var booking = service.Reserve(segment, 1);
+        service.GetForPayment(booking.Id);
+        clock.Advance(TimeSpan.FromMinutes(15));
+        Assert.Throws<ArgumentException>(() => service.Pay(booking.Id));
+        Assert.Contains(booking.Seat, new AvailabilityService(repository, clock).FindAvailable(segment));
+    }
+
+    [Fact, Trait("TestStory", "TS-13")]
+    public void ReleaseExpired()
+    {
+        var segment = new Segment(Example.Create(repository), 0, 2);
+        var booking = new BookingService(repository, clock).Reserve(segment, 1);
+        clock.Advance(TimeSpan.FromMinutes(16));
+        Assert.Contains(booking.Seat, new AvailabilityService(repository, clock).FindAvailable(segment));
     }
 }

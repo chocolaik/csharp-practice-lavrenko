@@ -52,4 +52,36 @@ public sealed class BookingTests
         var second = service.Reserve(new Segment(trip, 0, 2), 1);
         Assert.NotEqual(first.Id, second.Id);
     }
+
+    [Fact]
+    public void MissingBookingCannotBePaid() =>
+        Assert.Throws<ArgumentException>(() => service.Pay(999));
+
+    [Fact]
+    public void PreviewDoesNotCharge()
+    {
+        var booking = service.Reserve(segment, 1);
+        var preview = service.GetForPayment(booking.Id);
+        Assert.Equal(BookingStatus.Reserved, preview.GetStatus(clock.GetUtcNow()));
+    }
+
+    [Fact]
+    public void PaidSeatStaysOccupiedAfterDeadline()
+    {
+        var booking = service.Reserve(segment, 1);
+        service.Pay(booking.Id);
+        clock.Advance(TimeSpan.FromMinutes(16));
+        Assert.Throws<SeatUnavailableException>(() => service.Reserve(segment, 1));
+    }
+
+    [Fact]
+    public void PaymentUsesSelectedBooking()
+    {
+        var first = service.Reserve(segment, 1);
+        var second = service.Reserve(segment, 3);
+        var ticket = service.Pay(second.Id);
+        Assert.Equal(150m, ticket.Price);
+        Assert.Equal(3, ticket.Seat.Number);
+        Assert.Equal(BookingStatus.Reserved, first.GetStatus(clock.GetUtcNow()));
+    }
 }

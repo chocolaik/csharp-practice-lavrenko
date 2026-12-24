@@ -91,7 +91,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @chocolaik |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки**
 
@@ -280,7 +280,7 @@
 | **Ожидаемый результат** | Одна продажа, повтор отклонён |
 | **Тестовые данные** | №1, A-C, 10:14:59 |
 | **Автотест** | `TicketScenarios.PayOnce` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-12. Оплата в момент истечения брони
 
@@ -293,7 +293,7 @@
 | **Ожидаемый результат** | Отказ, место свободно |
 | **Тестовые данные** | №1, A-C, 10:15 |
 | **Автотест** | `TicketScenarios.RejectAtExpiry` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-13. Поиск после истечения брони
 
@@ -306,7 +306,7 @@
 | **Ожидаемый результат** | Оно доступно без ручной отмены |
 | **Тестовые данные** | №1, A-C, 10:16 |
 | **Автотест** | `TicketScenarios.ReleaseExpired` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-14. Возврат за сутки
 
@@ -400,9 +400,9 @@
 | US-04 | Must | TS-08 | `TicketScenarios.ReserveSeat` | ✅ |
 | US-04 | Must | TS-09 | `TicketScenarios.RejectConflict` | ✅ |
 | US-04 | Must | TS-10 | `TicketScenarios.LimitByDeparture` | ✅ |
-| US-05 | Must | TS-11 | `TicketScenarios.PayOnce` | ⬜ |
-| US-05 | Must | TS-12 | `TicketScenarios.RejectAtExpiry` | ⬜ |
-| US-05 | Must | TS-13 | `TicketScenarios.ReleaseExpired` | ⬜ |
+| US-05 | Must | TS-11 | `TicketScenarios.PayOnce` | ✅ |
+| US-05 | Must | TS-12 | `TicketScenarios.RejectAtExpiry` | ✅ |
+| US-05 | Must | TS-13 | `TicketScenarios.ReleaseExpired` | ✅ |
 | US-06 | Must | TS-14 | `TicketScenarios.RefundAt24Hours` | ⬜ |
 | US-06 | Must | TS-15 | `TicketScenarios.RefundUnder24Hours` | ⬜ |
 | US-06 | Must | TS-16 | `TicketScenarios.RefundFromMiddle` | ⬜ |
