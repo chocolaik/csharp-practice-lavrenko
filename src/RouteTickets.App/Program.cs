@@ -9,7 +9,7 @@ try
 {
     while (true)
     {
-        Console.WriteLine("1. Диспетчер: создать рейс\n2. Покупатель: найти и забронировать место\n0. Выход");
+        Console.WriteLine("1. Диспетчер: создать рейс\n2. Покупатель: найти и забронировать место\n3. Покупатель: оплатить бронь\n0. Выход");
         try
         {
             switch (Read("Выбор"))
@@ -17,6 +17,7 @@ try
                 case "0": return;
                 case "1": CreateTrip(); break;
                 case "2": FindSeats(); break;
+                case "3": PayTicket(); break;
                 default: Console.WriteLine("Выберите пункт меню."); break;
             }
         }
@@ -113,4 +114,26 @@ void FindSeats()
     var booking = new BookingService(repository, TimeProvider.System).Reserve(segment, number);
     Console.WriteLine($"Бронь №{booking.Id}, место {number}, {booking.Price} руб.");
     Console.WriteLine($"Оплатить до {booking.ExpiresAt:dd.MM.yyyy HH:mm:ss} по Москве.");
+}
+
+void PayTicket()
+{
+    int id = Number("Номер брони", 1, int.MaxValue);
+    var service = new BookingService(repository, TimeProvider.System);
+    var booking = service.GetForPayment(id);
+    var segment = booking.Segment;
+    var start = segment.Trip.Stops[segment.FromIndex];
+    var end = segment.Trip.Stops[segment.ToIndex];
+    string category = booking.Seat.Class == SeatClass.Standard ? "Стандарт" : "Комфорт";
+    string route = $"Рейс {segment.Trip.Id}, {start.Name} - {end.Name}, {start.Departure:dd.MM.yyyy HH:mm} МСК";
+    string seat = $"Место {booking.Seat.Number}, {category}, {booking.Price} руб.";
+    Console.WriteLine(route);
+    Console.WriteLine(seat);
+    if (Number("1 - подтвердить оплату, 0 - назад", 0, 1) == 0)
+        return;
+
+    service.Pay(id);
+    Console.WriteLine($"Билет №{id}. Статус: оплачен.");
+    Console.WriteLine(route);
+    Console.WriteLine(seat);
 }

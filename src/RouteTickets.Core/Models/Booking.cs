@@ -9,20 +9,30 @@ public sealed class Booking
     public Seat Seat { get; }
     public decimal Price { get; }
     public DateTimeOffset ExpiresAt { get; }
-    private readonly bool paid;
+    private bool paid;
 
-    internal Booking(int id, Segment segment, Seat seat, decimal price, DateTimeOffset expiresAt, bool paid = false)
+    internal Booking(int id, Segment segment, Seat seat, decimal price, DateTimeOffset expiresAt)
     {
         Id = id;
         Segment = segment;
         Seat = seat;
         Price = price;
         ExpiresAt = expiresAt;
-        this.paid = paid;
     }
 
-    public static Booking Paid(int id, Segment segment, Seat seat, decimal price) =>
-        new(id, segment, seat, price, segment.Trip.Stops[segment.FromIndex].Departure, true);
+    public void EnsurePayable(DateTimeOffset now)
+    {
+        if (paid)
+            throw new ArgumentException("Билет уже оплачен.");
+        if (now >= ExpiresAt)
+            throw new ArgumentException("Срок брони истёк.");
+    }
+
+    public void Pay(DateTimeOffset now)
+    {
+        EnsurePayable(now);
+        paid = true;
+    }
 
     public BookingStatus GetStatus(DateTimeOffset now)
     {
